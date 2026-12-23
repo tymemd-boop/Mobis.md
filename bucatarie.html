@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurator bucătărie la comandă – Mobis</title>
+  <meta name="description" content="Proiectează-ți bucătăria în 3D: introdu dimensiunile camerei, așază corpurile unde vrei și alege finisajele. Fără cont.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1c1815">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css?v=20261223g">
+</head>
+<body class="page-cfg">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Mobis – pagina principală">
+        <img src="logo-white.png" alt="mobis.md" class="logo__img" width="148" height="40">
+      </a>
+      <button class="nav-toggle" aria-label="Meniu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav" aria-label="Meniu principal">
+        <a href="index.html#contact" class="nav__pill">Măsurare gratuită</a>
+        <a href="index.html#produse">Produse</a>
+        <a href="index.html#despre">Despre noi</a>
+        <a href="index.html#intrebari">Întrebări</a>
+        <a href="index.html#contact">Contacte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cfg cfg--kitchen">
+      <div class="cfg-stage" id="stage">
+        <nav class="crumbs" aria-label="Navigare"><a href="index.html">Pagina principală</a> / <a href="index.html#produse">Produse</a> / <span>Bucătărie</span></nav>
+        <div class="cfg-loading">Se încarcă modelul 3D…</div>
+        <p class="cfg-hint" id="kHint"></p>
+        <div class="k-top" role="toolbar" aria-label="Vedere și lumină">
+          <button type="button" data-view="3d">3D</button>
+          <button type="button" data-view="top">De sus</button>
+          <button type="button" data-view="front">Din față</button>
+          <i></i>
+          <button type="button" data-led>LED</button>
+        </div>
+        <div class="k-quick" id="kQuick" role="toolbar" aria-label="Corpul selectat" hidden>
+          <button type="button" data-do="left" aria-label="Mută la stânga">←</button>
+          <button type="button" data-do="right" aria-label="Mută la dreapta">→</button>
+          <button type="button" data-do="open">Deschide</button>
+          <button type="button" data-do="duplicate">Dublează</button>
+          <button type="button" data-do="remove">Șterge</button>
+        </div>
+        <div class="cfg-tools" role="toolbar" aria-label="Vizualizare">
+          <button type="button" data-action="zoom-out" aria-label="Micșorează"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button type="button" data-action="zoom-in" aria-label="Mărește"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button type="button" data-action="undo" class="cfg-tools__wide"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg><span>Anulează</span></button>
+          <button type="button" data-action="toggle" class="cfg-tools__wide"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM12 3v18"/></svg><span>Deschide tot</span></button>
+          <button type="button" data-action="download" aria-label="Descarcă imaginea"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+          <button type="button" data-action="share" aria-label="Distribuie"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></button>
+        </div>
+      </div>
+      <aside class="cfg-panel" id="panel" aria-label="Opțiuni bucătărie"></aside>
+    </section>
+
+    <!-- Bara de jos pe telefon -->
+    <div class="cfg-bar">
+      <strong data-price-mirror>—</strong>
+      <a class="btn btn--wa" data-wa-mirror target="_blank" rel="noopener">Trimite pe WhatsApp</a>
+    </div>
+
+    <section class="info">
+      <div class="container info__about">
+        <h2>Bucătăria ta, proiectată de tine</h2>
+        <p>Pornești cu o cameră goală și introduci dimensiunile ei. Adaugi corpuri jos, suspendate, coloane, vitrine sau o insulă, le tragi la locul lor și alegi lățimea fiecăruia, apoi fronturile, blatul și mânerele. Poți aprinde lumina LED la zona de lucru și în vitrine. Nu ai nevoie de cont: proiectul rămâne în linkul paginii, pe care îl poți salva sau trimite.</p>
+        <p>Când ești gata, trimite-ne proiectul pe WhatsApp. Măsurăm gratuit la tine acasă și confirmăm prețul final înainte de contract.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="index.html" class="logo logo--footer"><img src="logo-white.png" alt="mobis.md" class="logo__img" width="130" height="35"></a>
+        <p>Mobilă la comandă în Chișinău.</p>
+      </div>
+      <nav aria-label="Produse"><h4>Produse</h4><a href="dulap.html">Dulapuri</a><a href="comoda.html">Comode</a><a href="comoda-tv.html">Comode TV</a><a href="bucatarie.html">Bucătării</a></nav>
+      <nav aria-label="Companie"><h4>Companie</h4><a href="index.html#despre">Despre noi</a><a href="index.html#intrebari">Întrebări frecvente</a><a href="index.html#contact">Contacte</a></nav>
+      <div><h4>Urmărește-ne</h4><a href="https://www.instagram.com/mobis.md/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/mobis2" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@mobis.md" target="_blank" rel="noopener">TikTok</a></div>
+    </div>
+    <div class="container footer__bottom">© <span data-year></span> Mobis</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="site.js?v=20261223h"></script>
+  <script src="kitchen.js?v=20261223g"></script>
+</body>
+</html>

@@ -3,10 +3,32 @@
    ========================================================= */
 window.SITE = {
   whatsapp: '37360605409',   // numărul WhatsApp, cu prefixul țării, fără + și spații
-  delivery: 500,             // prețul livrării, lei
+  delivery: 500,             // prețul livrării, lei (comodă, comodă TV)
   assemblyRate: 0.15,        // asamblarea: 15% din prețul produsului (comodă, comodă TV)
-  wardrobeAssemblyRate: 0.07 // asamblarea la dulap: 7% din prețul produsului
+  wardrobeAssemblyRate: 0.07, // asamblarea la dulap: 7% din prețul produsului
+  wardrobeDiscount: 0.20,    // reducere la prețul dulapului (0.20 = 20%); 0 = fără reducere
+  // Tarifele bucătăriei, în lei. Dacă ștergi un tarif (null), clientul vede „Preț la cerere”.
+  kitchen: {
+    base: 8000,          // corpuri jos cu blat, pe metru liniar
+    wall: 5000,          // corpuri suspendate de 90 cm înălțime, pe metru liniar
+    wallLowDiscount: 0.10, // reducere la suspendatele mai joase, de 72 și 60 cm (0.10 = 10%)
+    tall: 13000,         // coloane (penal), pe metru liniar
+    drawer: 1000,        // supliment pentru fiecare sertar la corpurile de jos
+    islandDrawers: 15000, // insulă cu sertare, cu blat, pe metru liniar
+    island: 12500,       // insulă fără sertare, cu blat, pe metru liniar
+    assemblyRate: null   // montajul, parte din preț (0.15 = 15%); null = se calculează în ofertă
+  }
 };
+
+// Culorile disponibile în toate configuratoarele: [culoare, nume, decor lemn]
+window.PALETTE = [
+  ['#a69a8b', 'Bej închis U702 Egger'], ['#f2efe9', 'Alb mat'], ['#ebe2d2', 'Crem'], ['#dccab0', 'Bej nisip'], ['#c9b8a3', 'Cașmir'],
+  ['#a8998a', 'Taupe'], ['#c9a299', 'Roz pudrat'], ['#b8714f', 'Teracotă'], ['#c8a57c', 'Stejar deschis', true],
+  ['#a47b52', 'Stejar natural', true], ['#b08a5e', 'Stejar Halifax', true], ['#7a5a3e', 'Stejar tutun', true],
+  ['#6e4e37', 'Nuc', true], ['#3f322b', 'Wenge', true], ['#a9b59c', 'Verde salvie'],
+  ['#6f7556', 'Verde măsliniu'], ['#3f5446', 'Verde pădure'], ['#8fa5b2', 'Albastru ceață'], ['#637886', 'Albastru gri'],
+  ['#2f3d4f', 'Bleumarin'], ['#c4c3be', 'Gri perlă'], ['#4b4d4f', 'Grafit'], ['#262626', 'Negru mat'], ['#5e2a2e', 'Vișiniu']
+];
 
 (function () {
   'use strict';

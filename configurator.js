@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const SITE = window.SITE || { whatsapp: '37360605409', delivery: 500, assemblyRate: 0.15, wardrobeAssemblyRate: 0.07 };
+  const SITE = window.SITE || { whatsapp: '37360605409', delivery: 500, assemblyRate: 0.15, wardrobeAssemblyRate: 0.07, wardrobeDiscount: 0.20 };
   const root = document.querySelector('[data-product]');
   if (!root) return;
   const stage = document.getElementById('stage');
@@ -19,15 +19,7 @@
   }
 
   /* ---------- Culori disponibile ---------- */
-  // [culoare, nume, decor lemn]
-  const PALETTE = [
-    ['#a69a8b', 'Bej închis U702 Egger'], ['#f2efe9', 'Alb mat'], ['#ebe2d2', 'Crem'], ['#dccab0', 'Bej nisip'], ['#c9b8a3', 'Cașmir'],
-    ['#a8998a', 'Taupe'], ['#c9a299', 'Roz pudrat'], ['#b8714f', 'Teracotă'], ['#c8a57c', 'Stejar deschis', true],
-    ['#a47b52', 'Stejar natural', true], ['#b08a5e', 'Stejar Halifax', true], ['#7a5a3e', 'Stejar tutun', true],
-    ['#6e4e37', 'Nuc', true], ['#3f322b', 'Wenge', true], ['#a9b59c', 'Verde salvie'],
-    ['#6f7556', 'Verde măsliniu'], ['#3f5446', 'Verde pădure'], ['#8fa5b2', 'Albastru ceață'], ['#637886', 'Albastru gri'],
-    ['#2f3d4f', 'Bleumarin'], ['#c4c3be', 'Gri perlă'], ['#4b4d4f', 'Grafit'], ['#262626', 'Negru mat'], ['#5e2a2e', 'Vișiniu']
-  ];
+  const PALETTE = window.PALETTE; // lista comună, din site.js
 
   const T = 1.8; // grosimea plăcii PAL, cm
 
@@ -988,7 +980,7 @@
   panel.innerHTML = `
     <div class="cp-head">
       <nav class="cp-switch" aria-label="Alege produsul">${PAGES.map(([k, href, label]) =>
-        `<a href="${href}" data-switch="${k}"${k === key ? ' class="is-active" aria-current="page"' : ''}>${label}</a>`).join('')}<span aria-disabled="true">Bucătărie<small>În curând</small></span></nav>
+        `<a href="${href}" data-switch="${k}"${k === key ? ' class="is-active" aria-current="page"' : ''}>${label}</a>`).join('')}<a href="bucatarie.html" data-kitchen>Bucătărie</a></nav>
       <h1 class="cp-title">${P.title}</h1>
       <div class="cp-buy">
         <div class="cp-price"><span id="cpPrice">0</span> lei
@@ -1002,7 +994,7 @@
     <section class="cp-sec" data-sec="services">
       <h3>Servicii</h3>
       <div class="cp-services">
-        <label class="svc"><input type="checkbox" data-svc="delivery"><span>Livrare</span><b>+${fmt(SITE.delivery)} lei</b></label>
+        ${key === 'wardrobe' ? '' : `<label class="svc"><input type="checkbox" data-svc="delivery"><span>Livrare</span><b>+${fmt(SITE.delivery)} lei</b></label>`}
         <label class="svc"><input type="checkbox" data-svc="assembly"><span>Asamblare</span><b id="cpAsm"></b></label>
       </div>
     </section>
@@ -1161,7 +1153,7 @@
       `<button type="button" class="fill${state.fills[state.sel] === f.id ? ' is-active' : ''}" data-fill="${f.id}" aria-pressed="${state.fills[state.sel] === f.id}">
         ${fillIcon(f)}<span>${f.name}</span></button>`).join('');
     // preț
-    const base = P.price(state);
+    const base = key === 'wardrobe' ? round10(P.price(state) * (1 - (SITE.wardrobeDiscount || 0))) : P.price(state);
     const asm = round10(base * (key === 'wardrobe' ? SITE.wardrobeAssemblyRate : SITE.assemblyRate));
     const total = base + (state.svc.delivery ? SITE.delivery : 0) + (state.svc.assembly ? asm : 0);
     $('#cpAsm').textContent = '+' + fmt(asm) + ' lei';
@@ -1184,6 +1176,7 @@
       const page = PAGES.find(x => x[0] === a.dataset.switch);
       a.href = page[1] + '?' + new URLSearchParams({ c: state.color.slice(1), ...(state.room !== 'off' ? { room: state.room } : {}) });
     });
+    $('[data-kitchen]').href = 'bucatarie.html?c=' + state.color.slice(1);
     // butonul uși
     document.querySelectorAll('[data-action="toggle"]').forEach(b => {
       b.classList.toggle('is-active', state.open);
