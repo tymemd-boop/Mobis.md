@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurator bucătărie la comandă – Mobis</title>
+  <meta name="description" content="Configurează-ți bucătăria în 3D: introdu dimensiunile camerei, compară variante și alege corpurile și finisajele. Apoi trimite proiectul la Mobis pentru ofertă.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1c1815">
+  <link rel="preconnect" href="https://configurator.kitchenexpert.ro">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css?v=20261223">
+</head>
+<body class="page-cfg">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Mobis – pagina principală">
+        <img src="logo-white.png" alt="mobis.md" class="logo__img" width="148" height="40">
+      </a>
+      <button class="nav-toggle" aria-label="Meniu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav" aria-label="Meniu principal">
+        <a href="index.html#contact" class="nav__pill">Măsurare gratuită</a>
+        <a href="index.html#produse">Produse</a>
+        <a href="index.html#despre">Despre noi</a>
+        <a href="index.html#intrebari">Întrebări</a>
+        <a href="index.html#contact">Contacte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="kitchen" aria-labelledby="kitchenTitle">
+      <div class="kitchen__bar">
+        <div>
+          <nav class="kitchen__crumbs" aria-label="Navigare"><a href="index.html">Pagina principală</a> / <a href="index.html#produse">Produse</a> / <span>Bucătărie</span></nav>
+          <h1 id="kitchenTitle">Configurator bucătărie</h1>
+        </div>
+        <div class="kitchen__actions">
+          <a class="btn btn--line btn--small" href="https://configurator.kitchenexpert.ro/" target="_blank" rel="noopener">Deschide în filă nouă</a>
+          <a class="btn btn--wa" data-kitchen-wa href="index.html#contact">Cere ofertă Mobis</a>
+        </div>
+      </div>
+      <div class="kitchen__frame">
+        <p class="kitchen__loading">Se încarcă configuratorul 3D…</p>
+        <iframe src="https://configurator.kitchenexpert.ro/" title="Configurator 3D pentru bucătării KitchenExpert" allow="fullscreen; clipboard-write"></iframe>
+      </div>
+      <p class="kitchen__note">Configuratorul este oferit de KitchenExpert. Contul și cererile trimise din el ajung la KitchenExpert. Pentru o ofertă de la Mobis, fă o captură a proiectului și trimite-ne-o pe WhatsApp. Dacă autentificarea cu Google nu pornește aici, deschide configuratorul în filă nouă.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="index.html" class="logo logo--footer"><img src="logo-white.png" alt="mobis.md" class="logo__img" width="130" height="35"></a>
+        <p>Mobilă la comandă în Chișinău.</p>
+      </div>
+      <nav aria-label="Produse"><h4>Produse</h4><a href="dulap.html">Dulapuri</a><a href="comoda.html">Comode</a><a href="comoda-tv.html">Comode TV</a><a href="bucatarie.html">Bucătării</a></nav>
+      <nav aria-label="Companie"><h4>Companie</h4><a href="index.html#despre">Despre noi</a><a href="index.html#intrebari">Întrebări frecvente</a><a href="index.html#contact">Contacte</a></nav>
+      <div><h4>Urmărește-ne</h4><a href="https://www.instagram.com/mobis.md/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/mobis2" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@mobis.md" target="_blank" rel="noopener">TikTok</a></div>
+    </div>
+    <div class="container footer__bottom">© <span data-year></span> Mobis</div>
+  </footer>
+
+  <script src="site.js?v=20261027"></script>
+  <script>
+    (function () {
+      const a = document.querySelector('[data-kitchen-wa]');
+      a.href = 'https://wa.me/' + window.SITE.whatsapp + '?text=' + encodeURIComponent('Bună ziua! Am configurat o bucătărie pe site și aș dori o ofertă. Vă trimit captura proiectului.');
+      a.target = '_blank';
+      a.rel = 'noopener';
+    })();
+  </script>
+</body>
+</html>
